@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geometry Unlocked</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <div id="ui-container">
+    <h1>Geometry Unlocked</h1>
+    <div id="description" aria-live="polite">
+      <p>Explore and interact with 3D geometric shapes using the controls below.</p>
+    </div>
+    <div id="instructions" aria-live="polite">
+      <p>Select a shape, use the sliders to rotate and scale the object.</p>
+    </div>
+    <div id="controls">
+      <label for="shape-selector">Shape:</label>
+      <select id="shape-selector" aria-label="Choose a shape to display">
+        <option value="cube">Cube</option>
+        <option value="sphere">Sphere</option>
+        <option value="cone">Cone</option>
+        <option value="torus">Torus</option>
+      </select>
+
+      <label for="rotation-slider">Rotation:</label>
+      <input type="range" id="rotation-slider" min="0" max="360" step="1" value="0" aria-labelledby="rotation-label">
+      <span id="rotation-value">0°</span>
+
+      <label id="rotation-label" class="visually-hidden">Rotation (0° to 360°)</label>
+
+      <label for="scale-slider">Scale:</label>
+      <input type="range" id="scale-slider" min="0.1" max="3" step="0.1" value="1" aria-labelledby="scale-label">
+      <span id="scale-value">1.0</span>
+
+      <label id="scale-label" class="visually-hidden">Scale (0.1x to 3x)</label>
+    </div>
+  </div>
+
+  <canvas id="webgl-canvas" width="800" height="600" role="img" aria-label="3D geometry visualization"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
